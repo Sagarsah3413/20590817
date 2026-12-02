@@ -47,7 +47,7 @@ export default function Interactable({ id, position, label, onActivate, children
     <group
       position={position}
       onClick={(e) => {
-        if (modalOpenRef.current || !inRange(position)) return;
+        if (modalOpenRef.current || !inRange(position) || e.delta > 6) return;
         e.stopPropagation();
         onActivateRef.current?.();
       }}

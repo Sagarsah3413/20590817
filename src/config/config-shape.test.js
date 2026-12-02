@@ -37,4 +37,14 @@ describe("birthdayConfig shape", () => {
   it("defaults musicPath to /audio/music.mp3", () => {
     expect(birthdayConfig.musicPath).toBe("/audio/music.mp3");
   });
+
+  it("has flirtyGifts entries with title and body", () => {
+    expect(birthdayConfig.flirtyGifts.length).toBeGreaterThanOrEqual(6);
+    for (const g of birthdayConfig.flirtyGifts) {
+      expect(typeof g.title).toBe("string");
+      expect(g.title.length).toBeGreaterThan(0);
+      expect(typeof g.body).toBe("string");
+      expect(g.body.length).toBeGreaterThan(0);
+    }
+  });
 });

@@ -1,6 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
-import { smoothStep } from './camera.js';
+import {
+  CAMERA_LIMITS,
+  DEFAULT_CAMERA,
+  clampCameraToCourtyard,
+  clampDistance,
+  clampFreeTarget,
+  clampPitch,
+  computeOrbitPosition,
+  smoothStep,
+} from './camera.js';
 
 const coord = fc.double({ min: -1000, max: 1000, noNaN: true });
 const vec3 = fc.tuple(coord, coord, coord);
@@ -37,4 +46,60 @@ describe('smoothStep', () => {
       { numRuns: 100 }
     );
   }, 30000);
+});
+
+describe('orbit camera helpers', () => {
+  it('matches the original follow camera position at DEFAULT_CAMERA', () => {
+    const pos = computeOrbitPosition(
+      { x: 2, y: 1, z: -5 },
+      DEFAULT_CAMERA.yaw,
+      DEFAULT_CAMERA.pitch,
+      DEFAULT_CAMERA.distance
+    );
+    expect(pos.x).toBeCloseTo(2, 6);
+    expect(pos.y).toBeCloseTo(4, 6);
+    expect(pos.z).toBeCloseTo(1, 6);
+  });
+
+  it('keeps exact spherical radius around target for any yaw and pitch', () => {
+    fc.assert(
+      fc.property(
+        fc.double({ min: -50, max: 50, noNaN: true }),
+        fc.double({ min: -Math.PI * 4, max: Math.PI * 4, noNaN: true }),
+        fc.double({ min: CAMERA_LIMITS.minPitch, max: CAMERA_LIMITS.maxPitch, noNaN: true }),
+        fc.double({ min: CAMERA_LIMITS.minDistance, max: CAMERA_LIMITS.maxDistance, noNaN: true }),
+        (tx, yaw, pitch, distance) => {
+          const target = { x: tx, y: 1, z: -tx };
+          const pos = computeOrbitPosition(target, yaw, pitch, distance);
+          const actual = Math.hypot(pos.x - target.x, pos.y - target.y, pos.z - target.z);
+          expect(actual).toBeCloseTo(distance, 6);
+        }
+      )
+    );
+  });
+
+  it('clamps pitch and distance within safe limits', () => {
+    expect(clampPitch(-10)).toBe(CAMERA_LIMITS.minPitch);
+    expect(clampPitch(10)).toBe(CAMERA_LIMITS.maxPitch);
+    expect(clampDistance(0.1)).toBe(CAMERA_LIMITS.minDistance);
+    expect(clampDistance(100)).toBe(CAMERA_LIMITS.maxDistance);
+  });
+
+  it('keeps low-angle camera inside courtyard walls while allowing high aerial views outside', () => {
+    const target = { x: 0, y: 1, z: -11 };
+    const lowOutside = clampCameraToCourtyard({ x: 0, y: 2.5, z: -18 }, target);
+    expect(lowOutside.z).toBeGreaterThanOrEqual(-CAMERA_LIMITS.courtyardInnerLimit - 1e-9);
+    expect(lowOutside.y).toBe(2.5);
+
+    const highAerial = clampCameraToCourtyard({ x: 0, y: 9, z: -18 }, target);
+    expect(highAerial.z).toBe(-18);
+
+    const underground = clampCameraToCourtyard({ x: 0, y: -3, z: 0 }, { x: 0, y: 1, z: 0 });
+    expect(underground.y).toBe(CAMERA_LIMITS.minGroundY);
+  });
+
+  it('clamps free-view target inside courtyard bounds', () => {
+    const clamped = clampFreeTarget({ x: 99, y: -5, z: -99 });
+    expect(clamped).toEqual({ x: 12, y: 0.6, z: -12 });
+  });
 });

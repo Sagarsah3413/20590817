@@ -9,6 +9,7 @@ import Prompt from './components/ui/Prompt.jsx';
 import StartScreen from './components/ui/StartScreen.jsx';
 import ZoneBanner from './components/ui/ZoneBanner.jsx';
 import MusicToggle from './components/ui/MusicToggle.jsx';
+import CameraControls from './components/ui/CameraControls.jsx';
 import Scene from './components/world/Scene.jsx';
 
 // R3F renders in its own reconciler, so React DOM contexts are not visible
@@ -56,6 +57,7 @@ export default function App() {
       <Prompt />
       <ZoneBanner />
       <MusicToggle />
+      <CameraControls />
       <StartScreen />
     </WorldProvider>
   );

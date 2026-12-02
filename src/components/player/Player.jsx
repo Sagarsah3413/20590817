@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Vector3 } from "three";
 import CharacterModule from "./CharacterModule.jsx";
 import { playerRef } from "../../state/playerRef.js";
+import { getCameraSnapshot, subscribeCamera } from "../../state/cameraStore.js";
 import { useWorld } from "../../state/WorldStore.jsx";
 import { keysToDirection, integrate, MAX_SPEED } from "../../systems/movement.js";
 import { resolveAxis } from "../../systems/collision.js";
@@ -28,10 +29,14 @@ export default function Player() {
   // isMoving changes rarely (start/stop), so React state is fine for the prop.
   const [isMovingState, setIsMovingState] = useState(false);
 
+  const cameraSnap = useSyncExternalStore(subscribeCamera, getCameraSnapshot);
+
   // Latest input gate, readable from event handlers and useFrame.
   const blocked = !state.started || !!state.activeModal || state.celebrationModalOpen;
   const blockedRef = useRef(blocked);
   blockedRef.current = blocked;
+  const freeModeRef = useRef(cameraSnap.mode === "free");
+  freeModeRef.current = cameraSnap.mode === "free";
 
   // Spawn.
   useEffect(() => {
@@ -75,7 +80,10 @@ export default function Player() {
     camera.getWorldDirection(camDir);
     const cameraYaw = Math.atan2(-camDir.x, -camDir.z);
 
-    const dir = keysToDirection(playerRef.heldKeys, cameraYaw);
+    // Pause character movement while Free View owns WASD/Arrow keys for panning.
+    const dir = freeModeRef.current
+      ? { x: 0, z: 0 }
+      : keysToDirection(playerRef.heldKeys, cameraYaw);
     const wantsMove = dir.x !== 0 || dir.z !== 0;
 
     if (wantsMove) {

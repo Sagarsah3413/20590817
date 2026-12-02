@@ -19,6 +19,10 @@ import InteractionSystem from '../systems/InteractionSystem.jsx';
 
 import ZoneTracker from './ZoneTracker.jsx';
 import Confetti from './Confetti.jsx';
+import AmbientLife from './AmbientLife.jsx';
+import CourtyardFox from './CourtyardFox.jsx';
+import CourtyardBird from './CourtyardBird.jsx';
+import InteractiveGiftBoxes from './InteractiveGiftBoxes.jsx';
 import { useWorld } from '../../state/WorldStore.jsx';
 import { cakePosition } from './zones/ZoneDBirthdayCorner.jsx';
 
@@ -40,6 +44,10 @@ export default function Scene() {
       <Benches benches={benches} />
       <Lanterns positions={lanternPositions} />
       <FlowerPots positions={flowerPotPositions} />
+      <InteractiveGiftBoxes />
+      <AmbientLife />
+      <CourtyardFox />
+      <CourtyardBird />
       <Player />
       <FollowCamera />
       <InteractionSystem />

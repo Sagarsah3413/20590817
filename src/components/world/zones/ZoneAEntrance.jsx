@@ -102,6 +102,7 @@ export default function ZoneAEntrance() {
           scale={[SIGN_W, SIGN_H, 0.2]} castShadow />
         <Text
           position={[0, SIGN_Y, -0.13]}
+          rotation={[0, Math.PI, 0]}
           fontSize={0.2}
           maxWidth={SIGN_W - 0.3}
           textAlign="center"

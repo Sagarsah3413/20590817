@@ -58,6 +58,19 @@ button,
     font-size: 1.05rem !important;
     padding: 8px 16px !important;
   }
+
+  .camera-controls {
+    max-width: calc(100vw - 130px);
+  }
+
+  .camera-control-btn {
+    padding: 6px 10px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .camera-controls-hint {
+    display: none;
+  }
 }
 
 .hud-prompt {
