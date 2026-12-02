@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useWorld } from '../../state/WorldStore.jsx';
 import birthdayConfig from '../../config/birthdayConfig.js';
+import { resolveAssetUrl } from '../../shared/assetUrl.js';
 
 /** Plays config.musicPath only. Hidden when the file is missing. Starts stopped. */
 export default function MusicToggle() {
@@ -8,7 +9,7 @@ export default function MusicToggle() {
   const audioRef = useRef(null);
 
   useEffect(() => {
-    const path = birthdayConfig.musicPath;
+    const path = resolveAssetUrl(birthdayConfig.musicPath);
     if (!path) {
       dispatch({ type: 'SET_MUSIC_AVAILABLE', value: false });
       return undefined;

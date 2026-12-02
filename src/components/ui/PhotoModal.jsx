@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import Modal from './Modal.jsx';
+import { resolveAssetUrl } from '../../shared/assetUrl.js';
 
 export default function PhotoModal({ photo, onClose }) {
   const [failed, setFailed] = useState(false);
   const caption = photo?.caption ?? '';
+  const src = resolveAssetUrl(photo?.src);
   return (
     <Modal label={caption || 'Photo'} onClose={onClose}>
       {failed ? (
@@ -14,7 +16,7 @@ export default function PhotoModal({ photo, onClose }) {
       ) : (
         <figure style={{ margin: 0 }}>
           <img
-            src={photo?.src}
+            src={src}
             alt={caption}
             onError={() => setFailed(true)}
             style={{

@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/20590817/' : '/',
+  base: process.env.VITE_BASE_PATH || (command === 'build' ? '/20590817/' : '/'),
   test: {
     environment: 'node',
   },

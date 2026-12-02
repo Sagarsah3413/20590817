@@ -4,6 +4,7 @@ import { distributeRoundRobin, nextIndex } from '../../../systems/distribute.js'
 import Interactable from '../Interactable.jsx';
 import { useTexture } from '@react-three/drei';
 import { birthdayConfig } from '../../../config/birthdayConfig.js';
+import { resolveAssetUrl } from '../../../shared/assetUrl.js';
 import { boxGeometry, planeGeometry, sphereGeometry } from '../../../shared/geometries.js';
 import { getMaterial } from '../../../shared/materials.js';
 import FlowerPots from '../decor/FlowerPots.jsx';
@@ -42,7 +43,7 @@ const RIBBON_ANCHORS = BILLBOARD_Z.flatMap((z) => [
 ]);
 
 function PhotoPlane({ src }) {
-  const texture = useTexture(src);
+  const texture = useTexture(resolveAssetUrl(src));
   return (
     <mesh geometry={planeGeometry} position={[0, CENTER_Y, 0.075]} scale={[WIDTH - 0.25, HEIGHT - 0.25, 1]}>
       <meshStandardMaterial map={texture} roughness={0.6} />
