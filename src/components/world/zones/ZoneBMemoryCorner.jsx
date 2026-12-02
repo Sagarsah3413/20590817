@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react';
+import { Component, Suspense, useState } from 'react';
 import { useWorld } from '../../../state/WorldStore.jsx';
 import { distributeRoundRobin, nextIndex } from '../../../systems/distribute.js';
 import Interactable from '../Interactable.jsx';
@@ -41,6 +41,20 @@ const RIBBON_ANCHORS = BILLBOARD_Z.flatMap((z) => [
   [BILLBOARD_X, CENTER_Y + HEIGHT / 2 - 0.1, z - WIDTH / 2 + 0.2],
   [BILLBOARD_X, CENTER_Y + HEIGHT / 2 - 0.1, z + WIDTH / 2 - 0.2],
 ]);
+
+class PhotoErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return this.props.fallback;
+    return this.props.children;
+  }
+}
 
 function PhotoPlane({ src }) {
   const texture = useTexture(resolveAssetUrl(src));
@@ -98,9 +112,15 @@ function PhotoBillboard({ z, photo }) {
       
       {/* Photo or placeholder */}
       {photo ? (
-        <Suspense fallback={null}>
-          <PhotoPlane src={photo.src} />
-        </Suspense>
+        <PhotoErrorBoundary
+          fallback={
+            <mesh geometry={planeGeometry} material={getMaterial('stoneWarm')} position={[0, CENTER_Y, 0.075]} scale={[WIDTH - 0.25, HEIGHT - 0.25, 1]} />
+          }
+        >
+          <Suspense fallback={null}>
+            <PhotoPlane src={photo.src} />
+          </Suspense>
+        </PhotoErrorBoundary>
       ) : (
         <mesh geometry={planeGeometry} material={getMaterial('stoneWarm')} position={[0, CENTER_Y, 0.075]} scale={[WIDTH - 0.25, HEIGHT - 0.25, 1]} />
       )}

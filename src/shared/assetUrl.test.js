@@ -7,9 +7,11 @@ describe('resolveAssetUrl', () => {
     expect(resolveAssetUrl('/audio/music.mp3', '/')).toBe('/audio/music.mp3');
   });
 
-  it('prefixes subpath bases like GitHub Pages', () => {
+  it('prefixes subpath and relative bases like GitHub Pages and Vercel', () => {
     expect(resolveAssetUrl('/photos/photo1.jpeg', '/20590817/')).toBe('/20590817/photos/photo1.jpeg');
     expect(resolveAssetUrl('photos/photo1.jpeg', '/20590817')).toBe('/20590817/photos/photo1.jpeg');
+    expect(resolveAssetUrl('/photos/photo1.jpeg', './')).toBe('./photos/photo1.jpeg');
+    expect(resolveAssetUrl('/audio/music.mp3', './')).toBe('./audio/music.mp3');
   });
 
   it('does not double-prefix or alter absolute URLs', () => {

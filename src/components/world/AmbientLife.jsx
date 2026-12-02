@@ -130,10 +130,12 @@ export default function AmbientLife() {
     <group name="ambient-life">
       <instancedMesh
         ref={fireflyMesh}
+        frustumCulled={false}
         args={[sphereGeometry, getMaterial('#ffe8a3', { emissive: '#ffd25a', emissiveIntensity: 1.6 }), FIREFLY_COUNT]}
       />
       <instancedMesh
         ref={petalMesh}
+        frustumCulled={false}
         args={[planeGeometry, getMaterial('#f7a4be', { roughness: 0.7 }), PETAL_COUNT]}
       />
       {BUTTERFLIES.map((spec, i) => (
