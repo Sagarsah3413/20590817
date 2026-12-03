@@ -23,6 +23,7 @@ import AmbientLife from './AmbientLife.jsx';
 import CourtyardFox from './CourtyardFox.jsx';
 import CourtyardBird from './CourtyardBird.jsx';
 import InteractiveGiftBoxes from './InteractiveGiftBoxes.jsx';
+import SkyExpansion from './SkyExpansion.jsx';
 import { useWorld } from '../../state/WorldStore.jsx';
 import { cakePosition } from './zones/ZoneDBirthdayCorner.jsx';
 
@@ -31,6 +32,7 @@ export default function Scene() {
   return (
     <>
       <Lighting />
+      <SkyExpansion />
       <Ground />
       <BrickPath />
       <CourtyardBuildings />

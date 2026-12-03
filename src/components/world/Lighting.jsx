@@ -4,7 +4,7 @@ export default function Lighting() {
   return (
     <>
       <color attach="background" args={[SKY_COLOR]} />
-      <fog attach="fog" args={['#f0b98a', 25, 70]} />
+      <fog attach="fog" args={['#f0b98a', 45, 165]} />
       <ambientLight color="#ffd9a8" intensity={0.6} />
       <hemisphereLight args={['#ffcf9a', '#8a6a4a', 0.35]} />
       {/* Low-angle golden-hour sun: the only shadow-casting light */}
